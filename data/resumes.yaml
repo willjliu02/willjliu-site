@@ -1,0 +1,6 @@
+# Add PDFs under static/resume/ and list them here, e.g.:
+# resumes:
+#   - label: General
+#     file: general.pdf
+#     objective: Default resume
+resumes: []

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="panel-scroll">
+  {{ if eq .Section "projects" }}
+  <p class="panel-kicker">projects / {{ .File.LogicalName }}</p>
+  {{ else }}
+  <p class="panel-kicker">{{ .Section | default "page" }} / {{ .File.LogicalName }}</p>
+  {{ end }}
+  <h1 class="panel-title panel-title--md">{{ .Title }}</h1>
+  <div class="panel-content">
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

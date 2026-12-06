@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{ $projects := where site.RegularPages "Section" "projects" }}
+{{ $projects = $projects.ByDate.Reverse | first 3 }}
+<div class="panel-scroll panel-scroll--frames">
+  <section class="panel-frame" data-frame="home" id="home">
+    <p class="panel-kicker">infrastructure / security / secure design</p>
+    <h1 class="panel-title">[Headline — your voice]</h1>
+    <p class="panel-lede">
+      Servers, networks, and security-first design. Interests include binary exploitation,
+      AI red teaming, orchestration, and the legal and human sides of securing systems.
+      Dallas → Boston → New York; music (a cappella, piano, guitar) in one line, not a section.
+    </p>
+    <div class="panel-actions">
+      <a href="{{ "resume/" | relURL }}" class="btn btn--primary">Resume (PDF)</a>
+      <a
+        href="{{ site.Params.githubURL }}"
+        class="btn btn--outline"
+        data-leave-link
+        data-leave-name="GitHub"
+        rel="noopener noreferrer"
+      >GitHub</a>
+    </div>
+  </section>
+
+  <section class="panel-frame" data-frame="projects" id="projects">
+    <p class="panel-kicker">projects</p>
+    <h2 class="panel-title panel-title--md">Projects</h2>
+    <p class="panel-lede">Markdown write-ups with diagrams.</p>
+    {{ if $projects }}
+    <ul class="project-list">
+      {{ range $projects }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">{{ .Date.Format "2006-01-02" }}</span></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    <p class="panel-frame__more"><a href="{{ "projects/" | relURL }}">View all projects →</a></p>
+  </section>
+
+  <section class="panel-frame" data-frame="contact" id="contact">
+    <p class="panel-kicker">contact</p>
+    <h2 class="panel-title panel-title--md">Contact</h2>
+    <p class="panel-lede">Reach out by email or the links in the nav.</p>
+    <p class="panel-frame__more"><a href="{{ "contact/" | relURL }}">Open contact →</a></p>
+  </section>
+
+  <section class="panel-frame" data-frame="resume" id="resume">
+    <p class="panel-kicker">resume</p>
+    <h2 class="panel-title panel-title--md">Resume</h2>
+    <p class="panel-lede">Choose a version below. PDFs are served from this site only.</p>
+    <p class="panel-frame__more"><a href="{{ "resume/" | relURL }}">Open resume →</a></p>
+  </section>
+</div>
+{{ end }}

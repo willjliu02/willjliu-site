@@ -1,0 +1,42 @@
+{{ $current := . }}
+<nav class="shell-nav" aria-label="Site sections">
+  <aside id="shell-drawer" class="shell-drawer" data-shell-drawer>
+    <div class="shell-drawer__inner">
+      <p class="shell-drawer__path"><strong>{{ site.Params.prompt }}</strong></p>
+      <ul class="shell-drawer__sections">
+        {{ range .Site.Menus.main }}
+          {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+          <li>
+            <a
+              href="{{ .URL }}"
+              class="shell-cmd{{ if $active }} is-active{{ end }}"
+              data-section-link
+              data-section-id="{{ .Identifier }}"
+              {{ if $active }}aria-current="page"{{ end }}
+            >$ cd {{ .Name }}</a>
+          </li>
+        {{ end }}
+      </ul>
+      <ul class="shell-drawer__external">
+        <li>
+          <a
+            href="{{ site.Params.githubURL }}"
+            class="shell-external"
+            data-leave-link
+            data-leave-name="GitHub"
+            rel="noopener noreferrer"
+          >github ↗</a>
+        </li>
+        <li>
+          <a
+            href="{{ site.Params.linkedinURL }}"
+            class="shell-external"
+            data-leave-link
+            data-leave-name="LinkedIn"
+            rel="noopener noreferrer"
+          >linkedin ↗</a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+</nav>

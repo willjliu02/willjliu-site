@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $resumes := index hugo.Data "resumes" "resumes" | default slice }}
+<div class="panel-scroll">
+  <p class="panel-kicker">resume</p>
+  <h1 class="panel-title panel-title--md">{{ .Title }}</h1>
+  <div class="panel-content">
+    {{ .Content }}
+  </div>
+
+  {{ if not $resumes }}
+  <p class="resume-empty">No resume PDFs are listed yet. Add files under <code>static/resume/</code> and entries in <code>data/resumes.yaml</code>.</p>
+  {{ else }}
+  <div class="resume-picker">
+    <label for="resume-select">Version</label>
+    <select id="resume-select" data-resume-select>
+      {{ range $i, $r := $resumes }}
+      <option value="{{ printf "/resume/%s" $r.file | relURL }}" {{ if eq $i 0 }}selected{{ end }}>{{ $r.label }}{{ if $r.objective }} — {{ $r.objective }}{{ end }}</option>
+      {{ end }}
+    </select>
+    <a class="btn btn--outline" data-resume-download href="#" download>Download PDF</a>
+  </div>
+  <iframe class="resume-frame" data-resume-frame title="Resume PDF" src=""></iframe>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="panel-scroll">
+  <p class="panel-kicker">{{ .Section }} / _index.md</p>
+  <h1 class="panel-title panel-title--md">{{ .Title }}</h1>
+  <div class="panel-content">
+    {{ .Content }}
+  </div>
+  {{ if .Pages }}
+  <ul class="project-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">{{ .Date.Format "2006-01-02" }}</span></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+{{ end }}

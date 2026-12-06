@@ -1,0 +1,11 @@
+{{- $outline := readFile "assets/svg/nyc_skyline_outline.svg" -}}
+{{- $matches := findRESubmatch `points="([\s\S]*?)"` $outline -}}
+{{- $points := "" -}}
+{{- if $matches -}}
+  {{- $points = index (index $matches 0) 1 -}}
+{{- end -}}
+<svg class="network-bg" viewBox="0 0 735 386" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <polygon id="skyline-outline" points="{{ $points }}"></polygon>
+  <g class="network-lines" fill="none" data-network-routes></g>
+  <g data-network-dots></g>
+</svg>

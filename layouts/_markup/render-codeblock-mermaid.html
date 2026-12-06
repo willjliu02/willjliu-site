@@ -1,0 +1,14 @@
+{{- $caption := .Attributes.caption -}}
+<figure class="diagram-block" data-diagram-block>
+  <div class="diagram-toolbar">
+    <span>mermaid</span>
+    <button type="button" class="diagram-toolbar__toggle" data-diagram-source-toggle>&lt;/&gt; source</button>
+    <button type="button" class="diagram-toolbar__expand" data-diagram-expand-trigger>Expand</button>
+  </div>
+  <pre class="mermaid diagram-view">{{- .Inner | htmlEscape | safeHTML -}}</pre>
+  <pre class="diagram-source" hidden><code>{{- .Inner | htmlEscape -}}</code></pre>
+  {{- with $caption }}
+  <figcaption class="diagram-caption">{{ $caption }}</figcaption>
+  {{- end }}
+</figure>
+{{- .Page.Store.Set "hasMermaid" true -}}

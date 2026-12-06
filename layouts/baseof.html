@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+  {{ $mermaidInit := resources.Get "js/mermaid-init.js" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body class="shell-body" data-github-url="{{ site.Params.githubURL }}" data-linkedin-url="{{ site.Params.linkedinURL }}" data-mermaid-lib="{{ "js/mermaid.min.js" | relURL }}" data-mermaid-init="{{ $mermaidInit.RelPermalink }}">
+  {{ partial "network-bg.html" . }}
+  {{ partial "shell-nav.html" . }}
+
+  <main class="shell-panel" data-panel>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ partial "leave-dialog.html" . }}
+
+  <dialog class="diagram-expand" data-diagram-expand aria-label="Diagram full size">
+    <div class="diagram-expand__inner" data-diagram-expand-body></div>
+    <button type="button" class="diagram-expand__close" data-diagram-expand-close>Close</button>
+  </dialog>
+
+  {{ $js := resources.Get "js/shell.js" | minify | fingerprint }}
+  {{ $networkJs := resources.Get "js/network-bg.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+  <script src="{{ $networkJs.RelPermalink }}" defer></script>
+</body>
+</html>
