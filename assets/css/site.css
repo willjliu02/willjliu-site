@@ -297,6 +297,106 @@ body.shell-body {
   margin-bottom: 8px;
 }
 
+.project-board-shell {
+  container-type: inline-size;
+  container-name: project-board;
+}
+
+.project-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 8px;
+}
+
+@container project-board (max-width: 760px) {
+  .project-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container project-board (max-width: 480px) {
+  .project-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container project-board (max-width: 240px) {
+  .project-board {
+    display: block;
+  }
+
+  .project-card {
+    margin-bottom: 8px;
+  }
+
+  .project-card__preview-wrap {
+    display: none;
+  }
+
+  .project-card__caption {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 14px;
+  }
+}
+
+.project-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 8px;
+  transition: box-shadow 0.12s ease;
+}
+
+.project-card:hover .project-card__preview-wrap {
+  border-color: var(--accent);
+}
+
+.project-card:hover .project-card__caption-title {
+  color: var(--accent-soft);
+}
+
+.project-card__preview-wrap {
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1.5px solid #c5d4ec;
+  border-radius: 8px;
+  background: #fff;
+  margin-bottom: 10px;
+}
+
+.project-card__frame {
+  --project-preview-width: 720px;
+  width: var(--project-preview-width);
+  padding: 28px 56px 40px;
+  pointer-events: none;
+  transform: scale(calc(100cqw / var(--project-preview-width)));
+  transform-origin: top left;
+}
+
+.project-card__preview-title {
+  margin-top: 0;
+}
+
+.project-card__frame .diagram-toolbar {
+  display: none;
+}
+
+.project-card__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.project-card__caption-title {
+  color: var(--ink);
+}
+
 .diagram-block {
   margin: 16px 0;
   border: 1.5px solid #c5d4ec;

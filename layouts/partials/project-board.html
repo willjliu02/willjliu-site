@@ -1,0 +1,8 @@
+{{- $pages := .pages -}}
+<div class="project-board-shell">
+  <div class="project-board">
+    {{ range $pages }}
+    {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+</div>

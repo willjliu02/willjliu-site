@@ -1,0 +1,13 @@
+<a class="project-card" href="{{ .RelPermalink }}">
+  <div class="project-card__preview-wrap" aria-hidden="true">
+    <div class="project-card__frame" inert>
+      <p class="panel-kicker">projects / {{ .File.LogicalName }}</p>
+      <p class="project-card__preview-title panel-title panel-title--md">{{ .Title }}</p>
+      <div class="panel-content">{{ .Content }}</div>
+    </div>
+  </div>
+  <span class="project-card__caption">
+    <span class="project-card__caption-title">{{ .Title }}</span>
+    <span class="muted">{{ .Date.Format "2006-01-02" }}</span>
+  </span>
+</a>

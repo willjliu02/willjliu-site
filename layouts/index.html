@@ -27,11 +27,7 @@
     <h2 class="panel-title panel-title--md">Projects</h2>
     <p class="panel-lede">Markdown write-ups with diagrams.</p>
     {{ if $projects }}
-    <ul class="project-list">
-      {{ range $projects }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">{{ .Date.Format "2006-01-02" }}</span></li>
-      {{ end }}
-    </ul>
+    {{ partial "project-board.html" (dict "pages" $projects) }}
     {{ end }}
     <p class="panel-frame__more"><a href="{{ "projects/" | relURL }}">View all projects →</a></p>
   </section>
