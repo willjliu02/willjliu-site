@@ -13,8 +13,8 @@ disableKinds:
 params:
   description: Infrastructure, security, and secure system design.
   prompt: ~/willjliu
-  email: placeholder@example.com
-  linkedinURL: https://www.linkedin.com/in/placeholder
+  email: william.liu1107@gmail.com
+  linkedinURL: https://www.linkedin.com/in/willjliu/
   githubURL: https://github.com/willjliu02
 
 markup:
