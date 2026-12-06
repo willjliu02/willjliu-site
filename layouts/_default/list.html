@@ -6,11 +6,15 @@
     {{ .Content }}
   </div>
   {{ if .Pages }}
-  <ul class="project-list">
-    {{ range .Pages.ByDate.Reverse }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">{{ .Date.Format "2006-01-02" }}</span></li>
+    {{ if eq .Section "projects" }}
+    {{ partial "project-board.html" (dict "pages" (.Pages.ByDate.Reverse)) }}
+    {{ else }}
+    <ul class="project-list">
+      {{ range .Pages.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">{{ .Date.Format "2006-01-02" }}</span></li>
+      {{ end }}
+    </ul>
     {{ end }}
-  </ul>
   {{ end }}
 </div>
 {{ end }}

@@ -46,8 +46,8 @@ When the hostname is ready:
 
 | Place | Rule |
 |-------|------|
-| `/projects/` | All pages in `content/projects/` except the section `_index`. Listed in `layouts/_default/list.html` with `.Pages.ByDate.Reverse` (newest `date` first). |
-| Home “Projects” frame | Same section, but only the **three** newest (`layouts/index.html`: `first 3`). Change that number in the template to show more or fewer. |
+| `/projects/` | All pages in `content/projects/` except the section `_index`. Shown as scaled preview cards in `layouts/_default/list.html` with `.Pages.ByDate.Reverse` (newest `date` first); very narrow viewports fall back to title links. |
+| Home “Projects” frame | Same section, but only the **three** newest (`layouts/index.html`: `first 3`), shown as the same preview cards as `/projects/`. Change that number in the template to show more or fewer. |
 | Drafts | Set `draft: true` in front matter; omitted from normal builds (`hugo` / `hugo server` without `-D`). |
 
 There is no “featured” flag; visibility is by section membership and sort order.
