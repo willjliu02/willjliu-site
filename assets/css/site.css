@@ -152,7 +152,7 @@ body.shell-body {
 }
 
 .panel-frame {
-  flex: 0 0 100%;
+  flex: 0 0 auto;
   min-height: 100%;
   box-sizing: border-box;
   padding: 36px 80px 48px;
