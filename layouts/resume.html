@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ $resumes := index hugo.Data "resumes" "resumes" | default slice }}
+{{ $picked := partial "resume-picked.html" . }}
 <div class="panel-scroll">
   <p class="panel-kicker">resume</p>
   <h1 class="panel-title panel-title--md">{{ .Title }}</h1>
@@ -13,8 +14,8 @@
   <div class="resume-picker">
     <label for="resume-select">Version</label>
     <select id="resume-select" data-resume-select>
-      {{ range $i, $r := $resumes }}
-      <option value="{{ printf "/resume/%s" $r.file | relURL }}" {{ if eq $i 0 }}selected{{ end }}>{{ $r.label }}{{ if $r.objective }} — {{ $r.objective }}{{ end }}</option>
+      {{ range $resumes }}
+      <option value="{{ printf "/resume/%s" .file | relURL }}" {{ if and $picked (eq .file $picked.file) }}selected{{ end }}>{{ .label }}</option>
       {{ end }}
     </select>
     <a class="btn btn--outline" data-resume-download href="#" download>Download PDF</a>

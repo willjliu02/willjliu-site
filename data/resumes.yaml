@@ -2,5 +2,8 @@
 # resumes:
 #   - label: General
 #     file: general.pdf
-#     objective: Default resume
-resumes: []
+#     default: true
+resumes:
+  - label: Blue Teaming
+    file: infra_resume.pdf
+    default: true
