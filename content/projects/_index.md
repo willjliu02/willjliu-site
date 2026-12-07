@@ -2,4 +2,4 @@
 title: Projects
 ---
 
-Markdown write-ups with diagrams. Each project is its own page.
+Here are write-ups for the assortment of project that I have accomplished or contributed to.
