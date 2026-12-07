@@ -50,12 +50,6 @@ menus:
       weight: 20
       params:
         rail: p
-    - identifier: contact
-      name: contact
-      pageRef: /contact/
-      weight: 30
-      params:
-        rail: c
     - identifier: resume
       name: resume
       pageRef: /resume/

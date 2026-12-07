@@ -37,10 +37,14 @@ When the hostname is ready:
 ### New top-level sections
 
 1. Add content:
-   - Single page: `content/<name>.md` (like `content/contact.md`), or
+   - Single page: `content/<name>.md` (like `content/resume.md`), or
    - Section with index: `content/<name>/_index.md`.
 2. Register it in `hugo.yaml` under `menus.main`: `identifier`, `name`, `pageRef`, `weight`, and `params.rail` (one-letter mark on the side rail). The shell nav in `layouts/partials/shell-nav.html` reads this menu.
-3. **Home preview:** The home page scroll panels in `layouts/index.html` are maintained separately. A new section does not appear on the home scroll until you add a matching frame there.
+3. **Home scroll:** Each non-`home` menu entry automatically gets a matching frame on the home page (`layouts/index.html`), using that page’s title and markdown body. The projects frame also shows the three newest project cards.
+
+### Home biography (not a public URL)
+
+Edit `content/biography.md` for the first home frame: optional `kicker` and `title` in front matter, body markdown below. It is not published at `/biography/` (`build.render: never`).
 
 ## Which project pages are shown
 
@@ -61,8 +65,9 @@ There is no “featured” flag; visibility is by section membership and sort or
 | Shell prompt (`~/willjliu`) | `hugo.yaml` → `params.prompt` |
 | HTML meta description | `hugo.yaml` → `params.description` |
 | Email | `hugo.yaml` → `params.email` (stored for your reference; not rendered on the site today) |
-| Contact page body | `content/contact.md` |
-| Home headline, ledes, and framing copy | `layouts/index.html` (not `content/_index.md`) |
+| Home biography (headline, kicker, intro) | `content/biography.md` |
+| Projects section title and intro | `content/projects/_index.md` |
+| Resume page title and intro | `content/resume.md` |
 | Project title and body | Each file under `content/projects/*.md` |
 | Resume PDF files | `static/resume/` |
 | Resume picker labels | `data/resumes.yaml` → `resumes` list (`label`, `file`, optional `objective`) |

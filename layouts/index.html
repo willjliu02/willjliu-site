@@ -1,15 +1,13 @@
 {{ define "main" }}
-{{ $projects := where site.RegularPages "Section" "projects" }}
-{{ $projects = $projects.ByDate.Reverse | first 3 }}
+{{ $bio := site.GetPage "/biography" }}
+{{ if not $bio }}{{ errorf "content/biography.md is required for the home frame" }}{{ end }}
 <div class="panel-scroll panel-scroll--frames">
   <section class="panel-frame" data-frame="home" id="home">
-    <p class="panel-kicker">infrastructure / security / secure design</p>
-    <h1 class="panel-title">[Headline — your voice]</h1>
-    <p class="panel-lede">
-      Servers, networks, and security-first design. Interests include binary exploitation,
-      AI red teaming, orchestration, and the legal and human sides of securing systems.
-      Dallas → Boston → New York; music (a cappella, piano, guitar) in one line, not a section.
-    </p>
+    {{ with $bio.Params.kicker }}<p class="panel-kicker">{{ . }}</p>{{ end }}
+    <h1 class="panel-title">{{ $bio.Title }}</h1>
+    <div class="panel-content">
+      {{ $bio.Content }}
+    </div>
     <div class="panel-actions">
       <a href="{{ "resume/" | relURL }}" class="btn btn--primary">Resume (PDF)</a>
       <a
@@ -22,28 +20,29 @@
     </div>
   </section>
 
-  <section class="panel-frame" data-frame="projects" id="projects">
-    <p class="panel-kicker">projects</p>
-    <h2 class="panel-title panel-title--md">Projects</h2>
-    <p class="panel-lede">Markdown write-ups with diagrams.</p>
-    {{ if $projects }}
-    {{ partial "project-board.html" (dict "pages" $projects) }}
+  {{ range site.Menus.main }}
+    {{ if ne .Identifier "home" }}
+      {{ $item := . }}
+      {{ with .Page }}
+      <section class="panel-frame" data-frame="{{ $item.Identifier }}" id="{{ $item.Identifier }}">
+        <p class="panel-kicker">{{ $item.Name }}</p>
+        <h2 class="panel-title panel-title--md">{{ .Title }}</h2>
+        <div class="panel-content">
+          {{ .Content }}
+        </div>
+        {{ if eq $item.Identifier "projects" }}
+          {{ $preview := where site.RegularPages "Section" "projects" }}
+          {{ $preview = $preview.ByDate.Reverse | first 3 }}
+          {{ if $preview }}
+          {{ partial "project-board.html" (dict "pages" $preview) }}
+          {{ end }}
+        {{ end }}
+        <p class="panel-frame__more"><a href="{{ .RelPermalink }}">Open {{ .Title | lower }} →</a></p>
+      </section>
+      {{ else }}
+      {{ errorf "menu item %q has no page; check pageRef in hugo.yaml" $item.Identifier }}
+      {{ end }}
     {{ end }}
-    <p class="panel-frame__more"><a href="{{ "projects/" | relURL }}">View all projects →</a></p>
-  </section>
-
-  <section class="panel-frame" data-frame="contact" id="contact">
-    <p class="panel-kicker">contact</p>
-    <h2 class="panel-title panel-title--md">Contact</h2>
-    <p class="panel-lede">Reach out by email or the links in the nav.</p>
-    <p class="panel-frame__more"><a href="{{ "contact/" | relURL }}">Open contact →</a></p>
-  </section>
-
-  <section class="panel-frame" data-frame="resume" id="resume">
-    <p class="panel-kicker">resume</p>
-    <h2 class="panel-title panel-title--md">Resume</h2>
-    <p class="panel-lede">Choose a version below. PDFs are served from this site only.</p>
-    <p class="panel-frame__more"><a href="{{ "resume/" | relURL }}">Open resume →</a></p>
-  </section>
+  {{ end }}
 </div>
 {{ end }}
