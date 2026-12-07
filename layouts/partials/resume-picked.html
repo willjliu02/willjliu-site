@@ -1,0 +1,12 @@
+{{- $resumes := index hugo.Data "resumes" "resumes" | default slice -}}
+{{- if not $resumes -}}
+{{- return false -}}
+{{- end -}}
+{{- $defaults := where $resumes "default" true -}}
+{{- if gt (len $defaults) 1 -}}
+{{- errorf "data/resumes.yaml: at most one entry may set default: true (found %d)" (len $defaults) -}}
+{{- end -}}
+{{- if eq (len $defaults) 1 -}}
+{{- return (index $defaults 0) -}}
+{{- end -}}
+{{- return (index $resumes 0) -}}

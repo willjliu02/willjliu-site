@@ -205,6 +205,18 @@
     return panel.querySelector('.panel-scroll--frames');
   }
 
+  function loadResumeFramePreview(active) {
+    if (active !== 'resume') return;
+    const root = frameScrollContainer();
+    if (!root) return;
+    const iframe = root.querySelector('[data-frame="resume"] [data-resume-frame][data-src]');
+    if (!iframe || iframe.dataset.resumePreviewLoaded) return;
+    const dataSrc = iframe.getAttribute('data-src');
+    if (!dataSrc) return;
+    iframe.src = dataSrc;
+    iframe.dataset.resumePreviewLoaded = '1';
+  }
+
   function pulsePanelPeek() {
     if (reducedMotion || !panel) return;
     clearTimeout(panelPeekTimer);
@@ -231,6 +243,7 @@
     }
     lastScrollSection = active;
     updateRail(active);
+    loadResumeFramePreview(active);
   }
 
   function bindFrameScroll() {
@@ -254,6 +267,7 @@
     root.scrollTo({ top: frame.offsetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
     updateRail(sectionId);
     lastScrollSection = sectionId;
+    loadResumeFramePreview(sectionId);
     return true;
   }
 

@@ -36,8 +36,19 @@
           {{ if $preview }}
           {{ partial "project-board.html" (dict "pages" $preview) }}
           {{ end }}
+        {{ else if eq $item.Identifier "resume" }}
+          {{ $picked := partial "resume-picked.html" . }}
+          {{ with $picked }}
+          <iframe
+            class="resume-frame"
+            data-resume-frame
+            data-src="{{ printf "/resume/%s" .file | relURL }}"
+            title="Resume PDF"
+            src=""
+          ></iframe>
+          {{ end }}
         {{ end }}
-        <p class="panel-frame__more"><a href="{{ .RelPermalink }}">Open {{ .Title | lower }} →</a></p>
+        <p class="panel-frame__more"><a href="{{ .RelPermalink }}">Click to view more {{ .Title | lower }} →</a></p>
       </section>
       {{ else }}
       {{ errorf "menu item %q has no page; check pageRef in hugo.yaml" $item.Identifier }}

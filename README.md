@@ -40,7 +40,7 @@ When the hostname is ready:
    - Single page: `content/<name>.md` (like `content/resume.md`), or
    - Section with index: `content/<name>/_index.md`.
 2. Register it in `hugo.yaml` under `menus.main`: `identifier`, `name`, `pageRef`, `weight`, and `params.rail` (one-letter mark on the side rail). The shell nav in `layouts/partials/shell-nav.html` reads this menu.
-3. **Home scroll:** Each non-`home` menu entry automatically gets a matching frame on the home page (`layouts/index.html`), using that page’s title and markdown body. The projects frame also shows the three newest project cards.
+3. **Home scroll:** Each non-`home` menu entry automatically gets a matching frame on the home page (`layouts/index.html`), using that page’s title and markdown body. The projects frame also shows the three newest project cards; the resume frame embeds the default PDF when you scroll to it (see `data/resumes.yaml` below).
 
 ### Home biography (not a public URL)
 
@@ -70,4 +70,4 @@ There is no “featured” flag; visibility is by section membership and sort or
 | Resume page title and intro | `content/resume.md` |
 | Project title and body | Each file under `content/projects/*.md` |
 | Resume PDF files | `static/resume/` |
-| Resume picker labels | `data/resumes.yaml` → `resumes` list (`label`, `file`, optional `objective`) |
+| Resume versions | `data/resumes.yaml` → `resumes` list: each entry needs `label` and `file` (PDF under `static/resume/`). Optional `default: true` on **at most one** entry picks that PDF on `/resume/` and in the home resume frame; if none is set, the first entry is used. |
